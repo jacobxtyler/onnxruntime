@@ -19,7 +19,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 	&& tar -zxf /tmp/cmake-3.27.3-linux-x86_64.tar.gz --strip=1 -C /usr
 
 FROM builder-base as builder
-MAINTAINER Changming Sun "chasun@microsoft.com"
 ADD . /code
 
 RUN cd /code && python3 -m pip install -r tools/ci_build/github/linux/docker/inference/x86_64/python/cuda/scripts/requirements.txt && python3 -m pip install psutil
